@@ -1,0 +1,76 @@
+{
+    "version": "1.0",
+    "category": "shared",
+    "description": "Universal analysis prompts applicable to all repository types",
+    "steps": [
+        {
+            "id": "hl_overview",
+            "name": "High-Level Overview",
+            "file": "hl_overview.md",
+            "order": 1,
+            "required": true,
+            "description": "Extract architecture, tech stack, and high-level design patterns"
+        },
+        {
+            "id": "data_mapping",
+            "name": "Data Mapping",
+            "file": "data_mapping.md",
+            "order": 2,
+            "required": true,
+            "description": "Map data flows, schemas, and transformation patterns"
+        },
+        {
+            "id": "apis",
+            "name": "API Analysis",
+            "file": "apis.md",
+            "order": 3,
+            "required": false,
+            "description": "Analyze API surface, endpoints, contracts"
+        },
+        {
+            "id": "security_check",
+            "name": "Security Check",
+            "file": "security_check.md",
+            "order": 4,
+            "required": false,
+            "description": "Identify security patterns and vulnerabilities"
+        },
+        {
+            "id": "db",
+            "name": "Database Analysis",
+            "file": "db.md",
+            "order": 5,
+            "required": false,
+            "description": "Database schema, queries, migrations"
+        },
+        {
+            "id": "dependencies",
+            "name": "Dependencies",
+            "file": "dependencies.md",
+            "order": 6,
+            "required": false,
+            "description": "External dependencies and integrations"
+        },
+        {
+            "id": "deployment",
+            "name": "Deployment",
+            "file": "deployment.md",
+            "order": 7,
+            "required": false,
+            "description": "DevOps, CI/CD, infrastructure patterns"
+        },
+        {
+            "id": "monitoring",
+            "name": "Monitoring",
+            "file": "monitoring.md",
+            "order": 8,
+            "required": false,
+            "description": "Observability, logging, metrics"
+        }
+    ],
+    "context_chain": {
+        "enabled": true,
+        "pass_previous_output": true,
+        "max_context_tokens": 8000
+    }
+}

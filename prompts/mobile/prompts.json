@@ -1,0 +1,8 @@
+{
+    "version": "1.0",
+    "category": "mobile",
+    "description": "Mobile-specific analysis prompts (iOS, Android, React Native, Flutter)",
+    "inherits": "shared",
+    "steps": [],
+    "note": "Mobile prompts to be added in future iteration"
+}

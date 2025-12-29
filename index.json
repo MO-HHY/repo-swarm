@@ -1,0 +1,156 @@
+{
+    "version": "1.0",
+    "name": "RepoSwarm Prompts Discovery Index",
+    "description": "Master index for SPEC-OS agents to discover and consume RepoSwarm prompts",
+    "created": "2025-12-29",
+    "source": "Ported from repo-swarm-main",
+    "categories": {
+        "backend": {
+            "path": "prompts/backend/",
+            "manifest": "prompts.json",
+            "description": "Backend/API service analysis",
+            "detection_hints": [
+                "package.json with express/fastify/nest",
+                "requirements.txt with flask/django/fastapi",
+                "go.mod",
+                "Cargo.toml with actix/axum"
+            ],
+            "prompts": [
+                "data_layer",
+                "events_and_messaging"
+            ]
+        },
+        "frontend": {
+            "path": "prompts/frontend/",
+            "manifest": "prompts.json",
+            "description": "Frontend/UI application analysis",
+            "detection_hints": [
+                "package.json with react/vue/angular/svelte",
+                "next.config.js",
+                "nuxt.config.js"
+            ],
+            "prompts": [
+                "components",
+                "state_and_data"
+            ]
+        },
+        "libraries": {
+            "path": "prompts/libraries/",
+            "manifest": "prompts.json",
+            "description": "Library/SDK analysis",
+            "detection_hints": [
+                "setup.py with packages",
+                "package.json without build scripts",
+                "Cargo.toml lib"
+            ],
+            "prompts": [
+                "api_surface",
+                "internals"
+            ]
+        },
+        "mobile": {
+            "path": "prompts/mobile/",
+            "manifest": "prompts.json",
+            "description": "Mobile application analysis",
+            "detection_hints": [
+                "Podfile",
+                "build.gradle with android",
+                "pubspec.yaml"
+            ],
+            "prompts": []
+        },
+        "generic": {
+            "path": "prompts/generic/",
+            "manifest": "prompts.json",
+            "description": "Fallback for undetected types",
+            "detection_hints": [],
+            "prompts": []
+        },
+        "shared": {
+            "path": "prompts/shared/",
+            "manifest": "prompts.json",
+            "description": "Universal prompts for all categories",
+            "prompts": [
+                "hl_overview",
+                "data_mapping",
+                "apis",
+                "security_check",
+                "db",
+                "dependencies",
+                "deployment",
+                "monitoring",
+                "core_entities",
+                "authentication",
+                "authorization",
+                "events",
+                "feature_flags",
+                "module_deep_dive",
+                "prompt_security_check"
+            ]
+        }
+    },
+    "consumers": {
+        "repo-importer": {
+            "access": [
+                "*"
+            ],
+            "description": "Full access to all prompts for deep repository analysis"
+        },
+        "architect": {
+            "access": [
+                "shared/hl_overview",
+                "shared/deployment",
+                "shared/monitoring",
+                "shared/dependencies"
+            ],
+            "description": "Architecture-relevant prompts for design decisions"
+        },
+        "dev": {
+            "access": [
+                "shared/data_mapping",
+                "shared/apis",
+                "shared/db"
+            ],
+            "description": "Code-relevant prompts for traceability"
+        },
+        "validator": {
+            "access": [],
+            "description": "No prompts - validator focuses on graph integrity"
+        },
+        "navigator": {
+            "access": [],
+            "description": "No prompts - navigator explores existing knowledge"
+        },
+        "cross-project": {
+            "access": [
+                "shared/hl_overview",
+                "shared/dependencies"
+            ],
+            "description": "Multi-repo comparison prompts"
+        }
+    },
+    "type_detection": {
+        "priority_order": [
+            "backend",
+            "frontend",
+            "libraries",
+            "mobile",
+            "generic"
+        ],
+        "fallback": "generic",
+        "multi_type": {
+            "enabled": true,
+            "max_types": 2,
+            "example": "backend + frontend for full-stack monorepo"
+        }
+    },
+    "context_chain": {
+        "enabled": true,
+        "description": "Each prompt receives output from previous step",
+        "max_chain_length": 8,
+        "token_budget": {
+            "input_context": 8000,
+            "previous_output": 4000
+        }
+    }
+}

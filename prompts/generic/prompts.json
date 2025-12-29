@@ -1,0 +1,8 @@
+{
+    "version": "1.0",
+    "category": "generic",
+    "description": "Fallback prompts for undetected repository types",
+    "inherits": "shared",
+    "steps": [],
+    "note": "Generic uses shared prompts only"
+}
